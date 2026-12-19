@@ -11,9 +11,12 @@ facts:
 archive_url: "https://sites.google.com/fct.unl.pt/t-c-algebra"
 special_issue:
   journal: "Semigroup Forum"
+  title: "Special issue dedicated to selected semigroup papers from the Conference on Theoretical and Computational Algebra 2024"
   editors: ["Jorge Almeida", "João Araújo", "António Malheiro", "Mikhail Volkov"]
-  notes:
-    - "Expressions of interest by 15 August 2024; submissions by 15 October 2024."
+  notes: []
+  links:
+    - ["Preface (DOI 10.1007/s00233-025-10561-y)", "https://doi.org/10.1007/s00233-025-10561-y"]
+    - ["Semigroup Forum, volume 111, issue 2 on SpringerLink", "https://link.springer.com/journal/233/volumes-and-issues/111-2"]
 speakers_title: "Plenary speakers"
 speakers:
   - ["Laurent Bartholdi", "Saarland University, Germany"]
