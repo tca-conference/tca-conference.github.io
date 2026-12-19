@@ -174,6 +174,10 @@ def speakers_page(ed):
         rows = "".join(f"<tr><td>{e(t)}</td><td>{e(c)}</td></tr>" for t, c in ed["sessions"])
         body += (f"<h2>{e(ed['sessions_title'])}</h2><div class=\"scroll\"><table><thead><tr><th scope=\"col\">Session</th>"
                  f"<th scope=\"col\">Chair(s)</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    if ed.get("invited"):
+        body += (f"<h2>{e(ed['invited_title'])}</h2>"
+                 "<p>All those who gave an invited talk, in the plenary sessions or in the thematic sessions.</p>"
+                 + people_list(ed["invited"]))
     return edition_layout(ed, "speakers", "speakers", "speakers and sessions",
                           f"Speakers and sessions of TCA {y}.", body)
 
@@ -229,14 +233,13 @@ def home():
                   f'<span class="trib">In tribute to {e(ed["tribute"])}</span></a></li>')
     si = "".join(f'<li><a href="/{ed["year"]}/special-issue/">TCA {ed["year"]}: {e(ed["special_issue"]["journal"])}</a></li>'
                  for ed in EDITIONS if ed.get("special_issue"))
-    org = "".join(f"<li><strong>{e(a)}</strong>, {e(b)}</li>" for a, b in SERIES["organisers"])
     body = f"""{hero}
 <section><h2>Editions</h2><ul class="cards">{cards}</ul></section>
 <section class="two">
 <div><h2>About TCA</h2><p>{e(SERIES['about'][0])}</p><p><a href="/about/">More about the series</a></p></div>
 <div><h2>Special issues</h2><ul class="plain">{si}</ul><p><a href="/special-issues/">All special issues</a></p></div>
 </section>
-<section><h2>Organisers</h2><ul class="plain">{org}</ul></section>"""
+"""
     return layout("/", SERIES["name"], f"{SERIES['long_name']}. {SERIES['tagline']}", body, nav_current="")
 
 
