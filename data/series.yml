@@ -3,7 +3,10 @@ long_name: "Conference on Theoretical and Computational Algebra"
 base_url: "https://tca-conference.org"
 tagline: "An annual conference in Portugal on theoretical and computational algebra."
 about:
-  - "TCA is an annual conference series on theoretical and computational algebra, held in Portugal since 2023. Each edition brings together plenary talks, thematic sessions and contributed talks, and pays tribute to a distinguished mathematician."
+  - "TCA is an annual conference series on theoretical and computational algebra, held in Portugal since 2023. It brings together researchers at all career stages to present recent results, discuss open problems and start new collaborations."
+  - "Each edition combines plenary talks by leading specialists, thematic sessions proposed and chaired by experts in each area, and contributed talks. The series has been hosted in Pocinho (2023), Aveiro (2024), Évora (2025) and Guimarães (2026), and will be held in Viana do Castelo in 2027, jointly with Loops'27."
+  - "Every edition pays tribute to a distinguished mathematician: Gracinda Gomes (2023), John Meakin (2024), Peter Cameron (2025), Jorge Almeida and Mikhail Volkov (2026), and Martin Liebeck (2027)."
+  - "Selected contributions from several editions have appeared in special issues of journals, listed on the Special issues page. Participation has grown from 84 participants in 2023 to over 100 in each of the following editions."
 organisers:
   - ["João Araújo", "NOVA FCT, Universidade NOVA de Lisboa"]
   - ["António Malheiro", "NOVA FCT, Universidade NOVA de Lisboa"]
