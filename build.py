@@ -58,7 +58,7 @@ def edition_menu(ed):
 
 def layout(path, title, description, body, nav_current="", sub_nav="", lang="en"):
     pages.append(path)
-    nav = [("/" + NEXT["year"].__str__() + "/", f"TCA {NEXT['year']}", "next"),
+    nav = [("/" + NEXT["year"].__str__() + "/", e(TT(NEXT)), "next"),
            ("/editions/", "Editions", "editions"),
            ("/about/", "About", "about"),
            ("/special-issues/", "Special issues", "special"),
@@ -117,7 +117,7 @@ def edition_layout(ed, key, slug, title, description, inner):
             f'<h1>{e(TT(ed))} · {e(ed["city"])}</h1></div>'
             f'<nav aria-label="Edition {y}" class="subnav"><ul>{sub}</ul></nav>')
     path = f"/{y}/" + (f"{slug}/" if slug else "")
-    return layout(path, f"TCA {y} {title}".strip(), description, f"{head}{inner}", nav_current="next" if ed.get("upcoming") else "editions")
+    return layout(path, f"{TT(ed)} {title}".strip(), description, f"{head}{inner}", nav_current="next" if ed.get("upcoming") else "editions")
 
 
 def write(path, content):
@@ -144,8 +144,7 @@ def overview(ed):
     rows.append(("Venue", e(ed["venue"])))
     if ed.get("host"):
         rows.append(("Host", e(ed["host"])))
-    if ed.get("colocated"):
-        rows.append(("Held together with", e(ed["colocated"])))
+
     rows.append(("In tribute to", e(ed["tribute"])))
     if ed.get("theme"):
         rows.append(("Theme", e(ed["theme"])))
@@ -160,8 +159,8 @@ def overview(ed):
         if items:
             body += f"<h2>Highlights of TCA {y}</h2><ul class=\"plain\">{items}</ul>"
         body += (f'<p class="archive">The programme, abstracts and participant list of this edition are kept on its '
-                 f'<a href="{e(ed["archive_url"])}" rel="noopener">original site</a>.</p>' f'<p>Join us at <a href="/{NEXT["year"]}/">TCA {NEXT["year"]}</a> in {e(NEXT["city"])}, {e(NEXT["dates"])}.</p>')
-    desc = f"TCA {y}, {ed['city']}: " + (ed["dates"] if ed.get("dates") else "dates to be announced") + "."
+                 f'<a href="{e(ed["archive_url"])}" rel="noopener">original site</a>.</p>' f'<p>Join us at <a href="/{NEXT["year"]}/">{e(TT(NEXT))}</a> in {e(NEXT["city"])}, {e(NEXT["dates"])}.</p>')
+    desc = f"{TT(ed)}, {ed['city']}: " + (ed["dates"] if ed.get("dates") else "dates to be announced") + "."
     return edition_layout(ed, "overview", "", "", desc, body)
 
 
@@ -223,8 +222,8 @@ def home():
 <p class="eyebrow">Next edition</p>
 <h1>{e(TT(n))} · {e(n['city'])}</h1>
 <p class="lead">{dates}<br>{e(n['venue'])}</p>
-<p>Held together with {e(n['colocated'])}, in tribute to {e(n['tribute'])}.</p>
-<p><a class="button" href="/{n['year']}/">TCA {n['year']} details</a></p>
+<p>In tribute to {e(n['tribute'])}.</p>
+<p><a class="button" href="/{n['year']}/">{e(TT(n))} details</a></p>
 </section>"""
     cards = ""
     for ed in reversed(EDITIONS):
