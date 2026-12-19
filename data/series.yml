@@ -1,0 +1,12 @@
+name: "TCA"
+long_name: "Conference on Theoretical and Computational Algebra"
+base_url: "https://tca-conference.org"
+tagline: "An annual conference in Portugal on theoretical and computational algebra."
+about:
+  - "TCA is an annual conference series on theoretical and computational algebra, held in Portugal since 2023. Each edition brings together plenary talks, thematic sessions and contributed talks, and pays tribute to a distinguished mathematician."
+  - "The series is organised by João Araújo and António Malheiro (NOVA FCT, Universidade NOVA de Lisboa). Each year a scientific committee shapes the programme, and the conference is hosted in a different place. The series belongs to no single university."
+organisers:
+  - ["João Araújo", "NOVA FCT, Universidade NOVA de Lisboa"]
+  - ["António Malheiro", "NOVA FCT, Universidade NOVA de Lisboa"]
+special_issues_intro: "Some editions are accompanied by a special journal issue. The details below are those published by each edition."
+scam_notice: "The organisers never offer accommodation or travel booking through third parties, and do not use external booking services. Emails offering such services are not from the organisers. Official information is published only on this site."
