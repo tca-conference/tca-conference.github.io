@@ -12,8 +12,11 @@ facts:
 archive_url: "https://sites.google.com/fct.unl.pt/tca2026"
 special_issue:
   journal: "International Journal of Algebra and Computation (IJAC)"
-  editors: []
-  notes: []
+  editors: ["André Carvalho", "Gracinda Gomes", "Victoria Gould", "António Malheiro", "Nora Szakács", "João Araújo"]
+  notes:
+    - "The editors of IJAC have decided to dedicate a special issue to TCA 2026, in honour of Jorge Almeida and Mikhail Volkov."
+    - "All participants are warmly invited to contribute. Submissions should be within the scope of the journal and will be held to the usual refereeing standards of IJAC."
+    - "The deadline for submission is 31 December 2026. Submissions should be sent to one of the editors listed above, who would also be most grateful to receive an expression of intent as soon as possible."
 speakers_title: "Plenary speakers"
 speakers:
   - ["Jorge Almeida", "University of Porto"]
