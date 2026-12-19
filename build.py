@@ -21,7 +21,7 @@ EDITIONS = sorted(
 )
 BY_YEAR = {e["year"]: e for e in EDITIONS}
 BASE = SERIES["base_url"]
-NEXT = next(e for e in EDITIONS if e.get("upcoming"))
+NEXT = next(e for e in EDITIONS if e.get("upcoming")); TT = lambda ed: f"TCA {ed['year']}" + (f" & {ed['colocated']}" if ed.get("colocated") else "")
 
 CSP = ("default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; "
        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
@@ -114,7 +114,7 @@ def edition_layout(ed, key, slug, title, description, inner):
         f'<li><a href="{h}"{" aria-current=\"page\"" if k == key else ""}>{l}</a></li>'
         for h, l, k in edition_menu(ed))
     head = (f'<div class="ed-head"><p class="eyebrow"><a href="/editions/">Editions</a> / {y}</p>'
-            f'<h1>TCA {y} · {e(ed["city"])}</h1></div>'
+            f'<h1>{e(TT(ed))} · {e(ed["city"])}</h1></div>'
             f'<nav aria-label="Edition {y}" class="subnav"><ul>{sub}</ul></nav>')
     path = f"/{y}/" + (f"{slug}/" if slug else "")
     return layout(path, f"TCA {y} {title}".strip(), description, f"{head}{inner}", nav_current="next" if ed.get("upcoming") else "editions")
@@ -221,7 +221,7 @@ def home():
     dates = e(n["dates"]) if n.get("dates") else "Dates to be announced"
     hero = f"""<section class="hero">
 <p class="eyebrow">Next edition</p>
-<h1>TCA {n['year']} · {e(n['city'])}</h1>
+<h1>{e(TT(n))} · {e(n['city'])}</h1>
 <p class="lead">{dates}<br>{e(n['venue'])}</p>
 <p>Held together with {e(n['colocated'])}, in tribute to {e(n['tribute'])}.</p>
 <p><a class="button" href="/{n['year']}/">TCA {n['year']} details</a></p>
