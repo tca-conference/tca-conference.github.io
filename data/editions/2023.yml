@@ -1,0 +1,41 @@
+year: 2023
+city: "Pocinho"
+dates: "Sunday 2 to Friday 7 July 2023"
+venue: "High-Performance Rowing Centre, Pocinho (Douro), Portugal"
+tribute: "Gracinda Gomes"
+theme: "Algebra and Augmented Intelligence Theorem Proving (AgITP), with hands-on training"
+facts:
+  - "16 invited speakers"
+  - "13 parallel sessions (A to M) with 52 talks, 3 to 6 July"
+  - "84 participants listed on the original site"
+  - "The registration fee included accommodation from 2 to 7 July"
+archive_url: "https://sites.fct.unl.pt/tca2023"
+special_issue:
+  journal: "Semigroup Forum"
+  editors: ["João Araújo", "António Malheiro", "Alan J. Cain", "Mikhail Volkov"]
+  notes:
+    - "Expressions of interest by 1 August 2023; manuscripts by 30 September 2023."
+    - "Surveys and research articles with no page limit; short notes up to 5 pages."
+speakers_title: "Invited speakers"
+speakers:
+  - ["Jorge Almeida", "University of Porto"]
+  - ["Rosemary Bailey", "University of St Andrews"]
+  - ["Laurent Bartholdi", "Saarland University"]
+  - ["Peter Cameron", "University of St Andrews"]
+  - ["James East", "Western Sydney University"]
+  - ["Robert Gray", "University of East Anglia"]
+  - ["Peter Higgins", "University of Essex"]
+  - ["Mikoláš Janota", "IST, University of Lisbon"]
+  - ["Marianne Johnson", "University of Manchester"]
+  - ["Mark Kambites", "University of Manchester"]
+  - ["Mark Lawson", "Heriot-Watt University"]
+  - ["Martin Liebeck", "Imperial College London"]
+  - ["Stuart Margolis", "Bar-Ilan University"]
+  - ["Benjamin Steinberg", "City University of New York"]
+  - ["Josef Urban", "Czech Institute of Informatics, Robotics and Cybernetics"]
+  - ["Mikhail Volkov", ""]
+committees:
+  - title: "Organizing Committee"
+    people: ["João Araújo", "António Malheiro", "Wolfram Bentz", "Daniel Gaspar", "Carlos Pereira Santos", "Inês Rodrigues", "Alan J. Cain", "Teresa Neto"]
+  - title: "Scientific Committee"
+    people: ["João Araújo", "António Malheiro", "Wolfram Bentz", "Carlos Pereira Santos", "Inês Rodrigues", "Alan J. Cain"]
