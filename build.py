@@ -242,8 +242,7 @@ def editions_index():
 
 def about():
     paras = "".join(f"<p>{e(p)}</p>" for p in SERIES["about"])
-    org = "".join(f"<li><strong>{e(a)}</strong>, {e(b)}</li>" for a, b in SERIES["organisers"])
-    body = f"<h1>About TCA</h1>{paras}<h2>Organisers</h2><ul class=\"plain\">{org}</ul>"
+    body = f"<h1>About TCA</h1>{paras}"
     return layout("/about/", "About", "About the TCA conference series.", body, nav_current="about")
 
 
