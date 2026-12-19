@@ -5,7 +5,7 @@ venue: "High-Performance Rowing Centre, Pocinho (Douro), Portugal"
 tribute: "Gracinda Gomes"
 theme: "Algebra and Augmented Intelligence Theorem Proving (AgITP), with hands-on training"
 facts:
-  - "16 invited speakers"
+  - "16 plenary speakers"
   - "13 parallel sessions (A to M) with 52 talks, 3 to 6 July"
   - "84 participants listed on the original site"
   - "The registration fee included accommodation from 2 to 7 July"
@@ -18,7 +18,7 @@ special_issue:
   links:
     - ["Preface (DOI 10.1007/s00233-024-10454-6)", "https://doi.org/10.1007/s00233-024-10454-6"]
     - ["Semigroup Forum, volume 109, issue 1 on SpringerLink", "https://link.springer.com/journal/233/volumes-and-issues/109-1"]
-speakers_title: "Invited speakers"
+speakers_title: "Plenary speakers"
 speakers:
   - ["Jorge Almeida", "University of Porto"]
   - ["Rosemary Bailey", "University of St Andrews"]
@@ -36,6 +36,71 @@ speakers:
   - ["Benjamin Steinberg", "City University of New York"]
   - ["Josef Urban", "Czech Institute of Informatics, Robotics and Cybernetics"]
   - ["Mikhail Volkov", ""]
+sessions_title: "Thematic sessions"
+sessions:
+  - ["Partial actions and partial representations", "Ganna Kudryavtseva"]
+  - ["Semigroups of transformations", "Vítor Hugo Fernandes"]
+  - ["Tropical matrix and plactic-like monoids", "Duarte Chambel Ribeiro"]
+  - ["Combinatorial Game Theory — Dicotic Misère Structure", "Carlos Pereira dos Santos"]
+  - ["Structure and Computation in General Algebras", "Peter Mayr"]
+  - ["Nilpotency and Geometry in Algebra", "Wolfram Bentz"]
+  - ["Logic and Computation", "Paulo Guilherme Santos"]
+  - ["Combinatorics on Words", "Conceição Nogueira and Inês Rodrigues"]
+  - ["With the help of the machine", "Gilda Ferreira"]
+invited_title: "Invited speakers"
+invited:
+  - ["Thomas Aird", "University of Manchester"]
+  - ["Jorge Almeida", "University of Porto"]
+  - ["Rosemary Bailey", "University of St Andrews"]
+  - ["Laurent Bartholdi", "Saarland University"]
+  - ["Wolfram Bentz", "Universidade Aberta"]
+  - ["Peter Cameron", "University of St Andrews"]
+  - ["Alice Clayphan-Taylor", "University of Manchester"]
+  - ["José Carlos Costa", "University of Minho"]
+  - ["Luís Cruz-Filipe", "University of Southern Denmark"]
+  - ["Mikhailo Dokuchaev", "University of São Paulo"]
+  - ["Francesco Dolce", "Czech Technical University in Prague"]
+  - ["James East", "Western Sydney University"]
+  - ["Gilda Ferreira", "University of Lisbon"]
+  - ["Robert Gray", "University of East Anglia"]
+  - ["Ricardo Guilherme", "NOVA University of Lisbon"]
+  - ["William Hautekiet", "Université libre de Bruxelles"]
+  - ["Peter Higgins", "University of Essex"]
+  - ["Mikoláš Janota", "IST, University of Lisbon"]
+  - ["Marianne Johnson", "University of Manchester"]
+  - ["Mark Kambites", "University of Manchester"]
+  - ["Piotr Kawałek", "Maria Curie-Skłodowska University, Lublin"]
+  - ["Michael Kompatscher", "Charles University, Prague"]
+  - ["Jörg Koppitz", "Bulgarian Academy of Sciences, Sofia"]
+  - ["Ludwig Krippahl", "NOVA LINCS"]
+  - ["Ganna Kudryavtseva", "University of Ljubljana"]
+  - ["Valdis Laan", "University of Tartu"]
+  - ["Mark Lawson", "Heriot-Watt University"]
+  - ["Martin Liebeck", "Imperial College London"]
+  - ["Stuart Margolis", "Bar-Ilan University"]
+  - ["Peter Mayr", "University of Colorado Boulder"]
+  - ["Neil A. McKay", "University of New Brunswick, Saint John"]
+  - ["Rebecca Milley", "Memorial University of Newfoundland, Grenfell Campus"]
+  - ["Conceição Nogueira", "Polytechnic University of Leiria"]
+  - ["Richard Nowakowski", "Dalhousie University"]
+  - ["Isabel Oitavem", "NOVA University of Lisbon"]
+  - ["Tânia Paulista", "NOVA University of Lisbon"]
+  - ["Hugo Penedones", "Inductiva Research Labs"]
+  - ["Carlos Pereira dos Santos", "NOVA University of Lisbon"]
+  - ["Teresa M. Quinteiro", "Instituto Superior de Engenharia de Lisboa"]
+  - ["Duarte Ribeiro", "NOVA University of Lisbon"]
+  - ["Bernardo Rossi", "Johannes Kepler University Linz"]
+  - ["José Santos", "Microsoft"]
+  - ["Paulo Guilherme Santos", "NOVA University of Lisbon"]
+  - ["Apatsara Sareeto", "University of Potsdam"]
+  - ["Csaba Schneider", "Universidade Federal de Minas Gerais"]
+  - ["Manuel Silva", "NOVA University of Lisbon"]
+  - ["Eduardo Skapinakis", "NOVA University of Lisbon"]
+  - ["Benjamin Steinberg", "City University of New York"]
+  - ["Nóra Szakács", "University of Manchester"]
+  - ["Josef Urban", "Czech Institute of Informatics, Robotics and Cybernetics"]
+  - ["Mikhail Volkov", ""]
+  - ["Armin Weiß", "University of Stuttgart"]
 committees:
   - title: "Organizing Committee"
     people: ["João Araújo", "António Malheiro", "Wolfram Bentz", "Daniel Gaspar", "Carlos Pereira Santos", "Inês Rodrigues", "Alan J. Cain", "Teresa Neto"]
