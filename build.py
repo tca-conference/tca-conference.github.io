@@ -188,14 +188,25 @@ def committees_page(ed):
                           f"Committees of TCA {y}.", body)
 
 
+def links_list(si):
+    """External links to the published issue (label, url)."""
+    if not si.get("links"):
+        return ""
+    items = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(l)}</a></li>' for l, u in si["links"])
+    return f'<ul class="plain">{items}</ul>'
+
+
 def special_page(ed):
     y = ed["year"]
     si = ed["special_issue"]
     body = f"<p>A special issue of <strong>{e(si['journal'])}</strong> is associated with TCA {y}.</p>"
+    if si.get("title"):
+        body += f"<p>{e(si['title'])}.</p>"
     if si.get("editors"):
-        body += f"<p>Guest editors: {e(', '.join(si['editors']))}.</p>"
+        body += f"<p>Editors: {e(', '.join(si['editors']))}.</p>"
     if si.get("notes"):
         body += "<ul class=\"plain\">" + "".join(f"<li>{e(n)}</li>" for n in si["notes"]) + "</ul>"
+    body += links_list(si)
     return edition_layout(ed, "special", "special-issue", "special issue",
                           f"Special issue associated with TCA {y}.", body)
 
@@ -252,10 +263,10 @@ def special_issues():
         si = ed.get("special_issue")
         if not si:
             continue
-        ed_txt = f"<p>Guest editors: {e(', '.join(si['editors']))}.</p>" if si.get("editors") else ""
+        ed_txt = f"<p>Editors: {e(', '.join(si['editors']))}.</p>" if si.get("editors") else ""
         notes = "".join(f"<li>{e(n)}</li>" for n in si.get("notes", []))
         out += (f'<section><h2><a href="/{ed["year"]}/special-issue/">TCA {ed["year"]}: {e(si["journal"])}</a></h2>'
-                f'{ed_txt}{"<ul class=plain>" + notes + "</ul>" if notes else ""}</section>')
+                f'{ed_txt}{"<ul class=plain>" + notes + "</ul>" if notes else ""}{links_list(si)}</section>')
     body = f"<h1>Special issues</h1><p>{e(SERIES['special_issues_intro'])}</p>{out}"
     return layout("/special-issues/", "Special issues", "Special journal issues associated with TCA editions.", body, nav_current="special")
 
