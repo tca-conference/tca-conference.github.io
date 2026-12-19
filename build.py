@@ -158,9 +158,9 @@ def overview(ed):
     else:
         items = "".join(f"<li>{e(f)}</li>" for f in ed.get("facts", []))
         if items:
-            body += f"<h2>At a glance</h2><ul class=\"plain\">{items}</ul>"
+            body += f"<h2>Highlights of TCA {y}</h2><ul class=\"plain\">{items}</ul>"
         body += (f'<p class="archive">The programme, abstracts and participant list of this edition are kept on its '
-                 f'<a href="{e(ed["archive_url"])}" rel="noopener">original site</a>.</p>')
+                 f'<a href="{e(ed["archive_url"])}" rel="noopener">original site</a>.</p>' f'<p>Join us at <a href="/{NEXT["year"]}/">TCA {NEXT["year"]}</a> in {e(NEXT["city"])}, {e(NEXT["dates"])}.</p>')
     desc = f"TCA {y}, {ed['city']}: " + (ed["dates"] if ed.get("dates") else "dates to be announced") + "."
     return edition_layout(ed, "overview", "", "", desc, body)
 
