@@ -12,10 +12,12 @@ facts:
 archive_url: "https://sites.fct.unl.pt/tca2023"
 special_issue:
   journal: "Semigroup Forum"
+  title: "Special issue dedicated to selected semigroup papers from the Conference on Theoretical and Computational Algebra 2023"
   editors: ["João Araújo", "António Malheiro", "Alan J. Cain", "Mikhail Volkov"]
-  notes:
-    - "Expressions of interest by 1 August 2023; manuscripts by 30 September 2023."
-    - "Surveys and research articles with no page limit; short notes up to 5 pages."
+  notes: []
+  links:
+    - ["Preface (DOI 10.1007/s00233-024-10454-6)", "https://doi.org/10.1007/s00233-024-10454-6"]
+    - ["Semigroup Forum, volume 109, issue 1 on SpringerLink", "https://link.springer.com/journal/233/volumes-and-issues/109-1"]
 speakers_title: "Invited speakers"
 speakers:
   - ["Jorge Almeida", "University of Porto"]
