@@ -1,0 +1,36 @@
+year: 2025
+city: "Évora"
+dates: "Sunday 29 June to Thursday 3 July 2025 (check-out Friday 4 July)"
+venue: "Universidade de Évora, Portugal"
+tribute: "Peter Cameron"
+facts:
+  - "15 plenary speakers"
+  - "16 thematic sessions with 57 talks"
+  - "154 participants listed on the original site"
+  - "Registration fee: 330 € (early bird, until 22 May) or 450 €, including lunches, dinner, coffee breaks and a tourist activity"
+  - "Preceded by a meeting in Lisbon on 26 and 27 June"
+archive_url: "https://www.tca2025.uevora.pt/"
+speakers_title: "Plenary speakers"
+speakers:
+  - ["Robert Calderbank", "Duke University"]
+  - ["Peter Cameron", "University of St Andrews"]
+  - ["Persi Diaconis", "Stanford University"]
+  - ["Maria Elisa Fernandes", "Universidade de Aveiro"]
+  - ["Victoria Gould", "University of York"]
+  - ["Marianne Johnson", "University of Manchester"]
+  - ["Henrique Leitão", "Universidade de Lisboa"]
+  - ["Martin Liebeck", "Imperial College London"]
+  - ["Eamonn O'Brien", "University of Auckland"]
+  - ["Cheryl Praeger", "University of Western Australia"]
+  - ["Colva Roney-Dougal", "University of St Andrews"]
+  - ["Gordon Royle", "University of Western Australia"]
+  - ["Nik Ruskuc", "University of St Andrews"]
+  - ["Pablo Spiga", "University of Milano-Bicocca"]
+  - ["Mikhail V. Volkov", ""]
+committees:
+  - title: "Scientific Committee"
+    people: ["João Araújo", "André Carvalho", "Gracinda Gomes", "Victoria Gould", "António Malheiro"]
+  - title: "Organizing Committee"
+    people: ["João Araújo", "Luís Bandeira", "Wolfram Bentz", "Manuel Branco", "André Carvalho", "Alfredo Costa", "Ricardo Guilherme", "Atle Hahn", "António Malheiro", "Fernando Martin-Maroto", "Ana Catarina Monteiro", "Conceição Nogueira", "Antonio Ricciardo", "Inês Rodrigues"]
+  - title: "Social Committee"
+    people: ["João Araújo", "Poyi Bentz", "Wolfram Bentz", "Michael Kinyon"]
