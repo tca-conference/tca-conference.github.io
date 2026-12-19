@@ -1,0 +1,35 @@
+year: 2024
+city: "Aveiro"
+dates: "Sunday 30 June to Friday 5 July 2024"
+venue: "University of Aveiro, Portugal"
+tribute: "John Meakin"
+facts:
+  - "10 plenary speakers and 9 thematic sessions, plus short communications"
+  - "97 participants listed on the original site"
+  - "Registration fees included accommodation: regular 950 € (early bird, before 15 May) or 1,100 €; student 650 € or 800 €"
+  - "Social programme: welcome dinner, boat trip and conference banquet"
+archive_url: "https://sites.google.com/fct.unl.pt/t-c-algebra"
+special_issue:
+  journal: "Semigroup Forum"
+  editors: ["Jorge Almeida", "João Araújo", "António Malheiro", "Mikhail Volkov"]
+  notes:
+    - "Expressions of interest by 15 August 2024; submissions by 15 October 2024."
+speakers_title: "Plenary speakers"
+speakers:
+  - ["Laurent Bartholdi", "Saarland University, Germany"]
+  - ["Persi Diaconis", "Stanford University, USA"]
+  - ["James East", "Western Sydney University, Australia"]
+  - ["Victoria Gould", "University of York, UK"]
+  - ["Olga Kharlampovich", "CUNY Graduate Center, USA"]
+  - ["Dimitri Leemans", "Université Libre de Bruxelles, Belgium"]
+  - ["Martin Liebeck", "Imperial College London, UK"]
+  - ["Stuart Margolis", "Bar-Ilan University, Israel"]
+  - ["Anne Schilling", "University of California, Davis, USA"]
+  - ["Pascal Weil", "CNRS, ReLaX, Chennai"]
+committees:
+  - title: "Scientific Committee"
+    people: ["João Araújo", "André Carvalho", "Maria Elisa Fernandes", "António Malheiro"]
+  - title: "Thematic Sessions Coordinators Panel"
+    people: ["Jorge Almeida", "Carl-Fredrik Nyberg Brodda", "Mahir Can", "Alfredo Costa", "Volker Diekert", "Maria Elisa Fernandes", "Herman Goulet-Ouellet", "Robert Gray", "Alexei Miasnikov", "Enric Ventura", "Mikhail Volkov"]
+  - title: "Organizing Committee"
+    people: ["João Araújo", "Wolfram Bentz", "Mário Branco", "André Carvalho", "Alfredo Costa", "Maria Elisa Fernandes", "Ricardo Guilherme", "Atle Hahn", "António Malheiro", "Conceição Nogueira", "Duarte Ribeiro", "Inês Rodrigues", "Carlos Pereira Santos"]
