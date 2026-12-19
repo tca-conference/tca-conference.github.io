@@ -1,0 +1,56 @@
+year: 2026
+city: "Guimarães"
+dates: "Sunday 28 June to Thursday 2 July 2026 (check-out Friday 3 July)"
+venue: "University of Minho, Campus de Azurém, Guimarães, Portugal"
+tribute: "Jorge Almeida and Mikhail Volkov"
+facts:
+  - "13 plenary speakers and 18 thematic sessions with 55 listed talks"
+  - "108 participants listed on the original site"
+  - "Registration fees: regular 350 € (early bird, until 4 May) or 450 €; student 300 € or 450 €. The fee included lunches, the conference dinner, the welcome reception, coffee breaks and a tourist visit"
+  - "Opening session, guided tour and welcome reception at the Alberto Sampaio Museum"
+  - "Funded by FCT through the research centres CMAT, NOVA Math, CMUC, CMUP and CAMGSD"
+archive_url: "https://sites.google.com/fct.unl.pt/tca2026"
+special_issue:
+  journal: "International Journal of Algebra and Computation (IJAC)"
+  editors: []
+  notes: []
+speakers_title: "Plenary speakers"
+speakers:
+  - ["Jorge Almeida", "University of Porto"]
+  - ["Karl Auinger", "University of Vienna"]
+  - ["Persi Diaconis", "Stanford University"]
+  - ["Mikhailo Dokuchaev", "University of São Paulo"]
+  - ["Mai Gehrke", "Université Côte d'Azur / CNRS"]
+  - ["Marcel Jackson", "La Trobe University"]
+  - ["Ganna Kudryavtseva", "University of Ljubljana"]
+  - ["Stuart Margolis", "Bar-Ilan University"]
+  - ["Jan Okniński", "University of Warsaw"]
+  - ["John Rhodes", "University of California, Berkeley"]
+  - ["Anne Schilling", "University of California, Davis"]
+  - ["Benjamin Steinberg", "City College of New York (CUNY)"]
+  - ["Mikhail Volkov", ""]
+sessions_title: "Thematic sessions"
+sessions:
+  - ["Duality Theory", "Mai Gehrke"]
+  - ["Non-associative Structures", "Pedro Lopes"]
+  - ["Cryptographic Functions", "Lilya Budaghyan"]
+  - ["Permutation groups and transformation semigroups", "André Carvalho and João Araújo"]
+  - ["Combinatorics on Words", "Marianne Johnson"]
+  - ["Algebraic and combinatorial methods for CSPs", "Catarina Carvalho"]
+  - ["Algebraic Machine Learning", "Ana Catarina Monteiro and Fernando Martin-Maroto"]
+  - ["Synchronization", "Emanuele Rodaro and João Araújo"]
+  - ["Interaction between algebra and operator theory", "Mikhailo Dokuchaev"]
+  - ["Free algebras, their automorphisms, derivations and subalgebras", "Ivan Shestakov and Mikhail Volkov"]
+  - ["Semigroups, Automata and Languages", "Ana Moura"]
+  - ["Thompson's Groups and Languages", "Carl-Fredrik Nyberg Brodda"]
+  - ["Ehresmann semigroups", "Victoria Gould"]
+  - ["Hyperbolic geometry and 3-manifold groups", "Corentin Bodart"]
+  - ["Artificial Intelligence and Theorem Proving", "Mikoláš Janota"]
+  - ["Graphs and Algebras", "Ted Dobson"]
+  - ["Numerical Semigroups", "Manuel Branco"]
+  - ["Symmetry, Definability and Decidability", "Conceição Nogueira"]
+committees:
+  - title: "Scientific Committee"
+    people: ["João Araújo", "André Carvalho", "Gracinda M. S. Gomes", "Victoria Gould", "António Malheiro"]
+  - title: "Organizing Committee"
+    people: ["João Araújo", "Wolfram Bentz", "Manuel Branco", "André Carvalho", "Alfredo Costa", "José Carlos Costa", "Ricardo Guilherme", "Atle Hahn", "Pedro Lopes", "António Malheiro", "Maria Teresa Malheiro", "Fernando Martin-Maroto", "Ana Catarina Monteiro", "Ana Moura", "Conceição Veloso Nogueira", "Tânia Paulista", "Paulo Alexandre Pereira", "Inês Rodrigues", "Carlos Pereira Santos", "Riccardo Venturi"]
