@@ -7,3 +7,81 @@ colocated: "Loops'27"
 tribute: "Martin Liebeck"
 upcoming: true
 facts: []
+intro: "Theoretical and Computational Algebra 2027 & Loops'27 brings together researchers in semigroups, groups and loops."
+important_dates:
+  - ["31 March 2027", "Abstract submission deadline"]
+  - ["15 April 2027", "End of early bird registration"]
+  - ["28 June – 2 July 2027", "Conference"]
+speakers_title: "Plenary speakers"
+speakers_note: "More speakers to be announced. TBC: to be confirmed."
+speakers:
+  - ["Tim Burness", "University of Bristol"]
+  - ["Peter Cameron", "University of St Andrews"]
+  - ["Persi Diaconis", "Stanford University"]
+  - ["Aleš Drápal", "Charles University, Prague"]
+  - ["Sean Eberhard", "University of Warwick"]
+  - ["Nick Gill", "The Open University"]
+  - ["Robert Gray", "University of East Anglia"]
+  - ["Mark Kambites", "University of Manchester"]
+  - ["Michael Kinyon", "University of Denver"]
+  - ["Martin Liebeck", "Imperial College London"]
+  - ["Alexander Lubotzky", "Weizmann Institute of Science"]
+  - ["Volodymyr Mazorchuk", "Uppsala University"]
+  - ["Pham Huu Tiep (TBC)", "Rutgers University"]
+  - ["Cheryl Praeger", "University of Western Australia"]
+  - ["Emanuele Rodaro", "Politecnico di Milano"]
+  - ["Anne Schilling (TBC)", "University of California, Davis"]
+sessions_title: "Thematic sessions"
+sessions_note: "Session chairs and further sessions to be announced."
+sessions:
+  - ["Structure theory of loops", "To be announced"]
+  - ["Universal algebraic aspects of quasigroups and loops", "To be announced"]
+  - ["Combinatorial aspects of quasigroups and loops", "To be announced"]
+  - ["Computational aspects of quasigroups and loops", "To be announced"]
+  - ["Quandles and algebraic structures related to the Yang–Baxter equation", "To be announced"]
+contributed:
+  text:
+    - "Participants are invited to give a contributed talk. Please submit a title and abstract through the abstract submission form. Contributed talks are scheduled in parallel sessions."
+  form: "https://docs.google.com/forms/d/e/1FAIpQLSeF4g6aZ13bK6WUiXrY3AEikzgn0IMJAaNAzfbDb_FGp2q0_Q/viewform"
+  form_label: "Abstract submission form"
+  deadline: "31 March 2027"
+  fallback: "If you cannot access the form, please send your title and abstract to"
+registration:
+  fee_columns: ["Category", "Early bird (until 15 April 2027)", "Standard (after 15 April 2027)"]
+  fees:
+    - ["Regular", "€350", "€450"]
+    - ["Student", "€300", "€450"]
+  text:
+    - "The registration fee includes lunches, the conference dinner, the welcome reception, coffee breaks, admission to all sessions and a touristic visit."
+    - "Payment is by bank transfer to Associação Álvaro Gonçalves. You will receive a confirmation email after payment. Bank details are given in the registration form."
+    - "Students awaiting funding who cannot register before the early bird deadline should contact the organisers."
+  form: "https://docs.google.com/forms/d/e/1FAIpQLSdIIAt2CBoFYMNpOWHc_Z1Zvmu7RVupo0nv2rp0z5AkxDZc6A/viewform"
+  form_label: "Registration form"
+  fallback: "If you cannot access the registration form, please write to"
+venue_page:
+  place: "School of Technology and Management (ESTG), Polytechnic Institute of Viana do Castelo (IPVC)"
+  address: "Avenida do Atlântico, 644, 4900-348 Viana do Castelo, Portugal"
+  travel:
+    - title: "From Porto Airport (OPO), the closest airport, about 65 km away"
+      items:
+        - "Bus (about 50 minutes): direct services from the airport to the Viana do Castelo bus terminal, run by FlixBus, Barquense and Rede Expressos."
+        - "Train: metro line E from the airport to Porto-Campanhã station, then a train to Viana do Castelo (about 1 h 15 min from Campanhã)."
+        - "Car or taxi: about 45 minutes."
+    - title: "From Lisbon Airport (LIS), about 411 km away"
+      items:
+        - "Bus (about 4 to 5 hours): direct services to the Viana do Castelo bus terminal, run by Rede Expressos and FlixBus."
+        - "Train (about 4 h 30 min): metro or taxi to Lisboa-Oriente station, then a Comboios de Portugal train, with at least one change."
+        - "Car: about 4 h 30 min."
+    - title: "From Vigo Airport (VGO), Spain, about 91 km away"
+      items:
+        - "Car or taxi (about 1 hour): the fastest option."
+        - "Bus or train: possible with changes in Vigo; allow considerably more time."
+  train_link: ["Train tickets: Comboios de Portugal", "https://www.cp.pt/en"]
+  city_title: "Viana do Castelo"
+  city:
+    - "We are pleased to invite you to Viana do Castelo, a city in the north of Portugal where the Lima river meets the Atlantic Ocean."
+    - "For those arriving early or staying after the conference, the city offers much to see. Praça da República has been the civic heart of Viana for five hundred years, with its sixteenth-century fountain and the Misericórdia church. Above the city, the Sanctuary of Santa Luzia, built between 1904 and 1959 to a design by Miguel Ventura Terra, is reached by Portugal's longest funicular, in service since 1923, and looks out over the Lima valley and the coast. The iron Eiffel Bridge, built in 1878 by Gustave Eiffel's company, crosses the river, and the Gil Eannes, a hospital ship built in Viana in 1955 to support the cod-fishing fleet, is now a museum in the city docks."
+    - "We look forward to welcoming you to Viana do Castelo next summer."
+committees:
+  - title: "Organising Committee"
+    people: ["João Araújo", "António Malheiro", "David Stanovský"]

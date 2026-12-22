@@ -66,3 +66,9 @@ thead th{background:var(--bg2)}
 .site-footer{background:var(--bg2);border-top:1px solid var(--line);padding:1.2rem 0 2rem}
 .notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;padding:.7rem 1rem;margin-top:0}
 @media print{.site-header,.site-footer,.skip,.subnav{display:none}body{font-size:11pt}a{color:inherit}}
+.dates { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.dates li { background: var(--bg2); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 8px; padding: .7rem .9rem; }
+.dates b { display: block; font: 700 1.2rem/1.2 var(--serif); color: var(--brand); }
+@media (prefers-color-scheme: dark) { .dates b { color: var(--ink); } }
+.actions .button { margin: .2rem .4rem .2rem 0; }
+h3 { font-size: 1.1rem; margin: 1.2rem 0 .3rem; }

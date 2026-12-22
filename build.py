@@ -49,6 +49,12 @@ def edition_menu(ed):
     items = [(f"/{y}/", "Overview", "overview")]
     if has_speakers(ed):
         items.append((f"/{y}/speakers/", "Speakers &amp; sessions", "speakers"))
+    if ed.get("contributed"):
+        items.append((f"/{y}/contributed-talks/", "Contributed talks", "contributed"))
+    if ed.get("registration"):
+        items.append((f"/{y}/registration/", "Registration", "registration"))
+    if ed.get("venue_page"):
+        items.append((f"/{y}/venue/", "Venue", "venue"))
     if ed.get("committees"):
         items.append((f"/{y}/committees/", "Committees", "committees"))
     if ed.get("special_issue"):
@@ -150,7 +156,20 @@ def overview(ed):
         rows.append(("Theme", e(ed["theme"])))
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
     body = f'<dl class="facts">{dl}</dl>'
-    if ed.get("upcoming"):
+    if ed.get("upcoming") and ed.get("intro"):
+        body += f"<p>{e(ed['intro'])}</p>"
+        if ed.get("important_dates"):
+            lis = "".join(f"<li><b>{e(d)}</b>{e(t)}</li>" for d, t in ed["important_dates"])
+            body += f'<h2>Important dates</h2><ul class="dates">{lis}</ul>'
+        links = []
+        if ed.get("registration"):
+            links.append(f'<a class="button" href="/{y}/registration/">Registration</a>')
+        if ed.get("contributed"):
+            links.append(f'<a class="button" href="/{y}/contributed-talks/">Submit an abstract</a>')
+        if links:
+            body += f'<p class="actions">{" ".join(links)}</p>'
+        body += f'<p class="small">Questions about the conference: {email("info", "tca-conference.org")}.</p>'
+    elif ed.get("upcoming"):
         body += ('<div class="callout"><p>The programme, plenary speakers, thematic sessions and registration '
                  'will be announced on this page. Please check back here for updates.</p></div>')
         body += f'<p class="small">Questions about the conference: {email("info", "tca-conference.org")}.</p>'
@@ -169,16 +188,60 @@ def speakers_page(ed):
     body = ""
     if ed.get("speakers"):
         body += f"<h2>{e(ed['speakers_title'])}</h2>" + people_list(ed["speakers"])
+        if ed.get("speakers_note"):
+            body += f'<p class="small">{e(ed["speakers_note"])}</p>'
     if ed.get("sessions"):
         rows = "".join(f"<tr><td>{e(t)}</td><td>{e(c)}</td></tr>" for t, c in ed["sessions"])
         body += (f"<h2>{e(ed['sessions_title'])}</h2><div class=\"scroll\"><table><thead><tr><th scope=\"col\">Session</th>"
                  f"<th scope=\"col\">Chair(s)</th></tr></thead><tbody>{rows}</tbody></table></div>")
+        if ed.get("sessions_note"):
+            body += f'<p class="small">{e(ed["sessions_note"])}</p>'
     if ed.get("invited"):
         body += (f"<h2>{e(ed['invited_title'])}</h2>"
                  "<p>All those who gave an invited talk, in the plenary sessions or in the thematic sessions.</p>"
                  + people_list(ed["invited"]))
     return edition_layout(ed, "speakers", "speakers", "speakers and sessions",
                           f"Speakers and sessions of TCA {y}.", body)
+
+
+def contributed_page(ed):
+    y = ed["year"]
+    c = ed["contributed"]
+    body = "<h2>Contributed talks</h2>" + "".join(f"<p>{e(t)}</p>" for t in c["text"])
+    body += f'<p><a class="button" href="{e(c["form"])}" rel="noopener">{e(c["form_label"])}</a></p>'
+    body += f'<p><strong>Submission deadline: {e(c["deadline"])}.</strong></p>'
+    body += f'<p>{e(c["fallback"])} {email("info", "tca-conference.org")}.</p>'
+    return edition_layout(ed, "contributed", "contributed-talks", "contributed talks",
+                          f"Contributed talks at {TT(ed)}: abstract submission.", body)
+
+
+def registration_page(ed):
+    y = ed["year"]
+    r = ed["registration"]
+    head = "".join(f'<th scope="col">{e(h)}</th>' for h in r["fee_columns"])
+    rows = "".join("<tr>" + "".join(f"<td>{e(v)}</td>" for v in row) + "</tr>" for row in r["fees"])
+    body = (f'<h2>Registration</h2><div class="scroll"><table><thead><tr>{head}</tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+    body += "".join(f"<p>{e(t)}</p>" for t in r["text"])
+    body += f'<p><a class="button" href="{e(r["form"])}" rel="noopener">{e(r["form_label"])}</a></p>'
+    body += f'<p>{e(r["fallback"])} {email("info", "tca-conference.org")}.</p>'
+    return edition_layout(ed, "registration", "registration", "registration",
+                          f"Registration fees and form for {TT(ed)}.", body)
+
+
+def venue_page(ed):
+    v = ed["venue_page"]
+    body = f'<h2>Venue</h2><p>{e(v["place"])}<br>{e(v["address"])}</p>'
+    body += "<h2>How to reach Viana do Castelo</h2>"
+    for t in v["travel"]:
+        lis = "".join(f"<li>{e(i)}</li>" for i in t["items"])
+        body += f'<h3>{e(t["title"])}</h3><ul class="plain">{lis}</ul>'
+    if v.get("train_link"):
+        l, u = v["train_link"]
+        body += f'<p><a href="{e(u)}" rel="noopener">{e(l)}</a></p>'
+    body += f'<h2>{e(v["city_title"])}</h2>' + "".join(f"<p>{e(p)}</p>" for p in v["city"])
+    return edition_layout(ed, "venue", "venue", "venue",
+                          f"Venue of {TT(ed)} and how to get there.", body)
 
 
 def committees_page(ed):
@@ -320,6 +383,12 @@ def main():
         write(f"/{ed['year']}/", overview(ed))
         if has_speakers(ed):
             write(f"/{ed['year']}/speakers/", speakers_page(ed))
+        if ed.get("contributed"):
+            write(f"/{ed['year']}/contributed-talks/", contributed_page(ed))
+        if ed.get("registration"):
+            write(f"/{ed['year']}/registration/", registration_page(ed))
+        if ed.get("venue_page"):
+            write(f"/{ed['year']}/venue/", venue_page(ed))
         if ed.get("committees"):
             write(f"/{ed['year']}/committees/", committees_page(ed))
         if ed.get("special_issue"):
