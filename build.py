@@ -173,7 +173,8 @@ def portrait_list(year, rows):
         ascii_name = unicodedata.normalize("NFKD", " ".join(words)).encode("ascii", "ignore").decode()
         file = f"speakers/{year}/{'-'.join(ascii_name.lower().split())}.jpg"
         if (ROOT / "assets" / file).is_file():
-            pic = f'<img class="av" src="/assets/{e(file)}" alt="" width="96" height="96" loading="lazy">'
+            v = hashlib.sha256((ROOT / "assets" / file).read_bytes()).hexdigest()[:10]
+            pic = f'<img class="av" src="/assets/{e(file)}?v={v}" alt="" width="96" height="96" loading="lazy">'
         else:
             pic = f'<span class="av" aria-hidden="true">{e(words[0][0] + words[-1][0])}</span>'
         items.append(f'<li>{pic}<span class="nm">{e(name)}</span> <span class="aff">{e(aff)}</span></li>')
