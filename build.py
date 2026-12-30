@@ -6,6 +6,7 @@ No third-party requests, no inline scripts, no inline styles (CSP: self only).
 Run:  python3 -I build.py
 """
 import datetime
+import hashlib
 import html
 import shutil
 import unicodedata
@@ -22,6 +23,8 @@ EDITIONS = sorted(
 )
 BY_YEAR = {e["year"]: e for e in EDITIONS}
 BASE = SERIES["base_url"]
+# Changes whenever the stylesheet changes, so that browsers do not reuse an old copy.
+CSS_VERSION = hashlib.sha256((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:10]
 NEXT = next(e for e in EDITIONS if e.get("upcoming")); TT = lambda ed: f"TCA {ed['year']}" + (f" & {ed['colocated']}" if ed.get("colocated") else "")
 
 CSP = ("default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; "
@@ -107,7 +110,7 @@ def layout(path, title, description, body, nav_current="", sub_nav="", lang="en"
 <meta property="og:url" content="{BASE}{path}">
 <link rel="canonical" href="{BASE}{path}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_VERSION}">
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
