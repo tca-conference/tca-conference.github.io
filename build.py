@@ -44,11 +44,28 @@ def has_speakers(ed):
     return bool(ed.get("speakers") or ed.get("sessions"))
 
 
+def invited_list(ed):
+    """All invited speakers: the edition's own list, or its plenary speakers plus
+    the thematic-session speakers announced so far (session_speakers)."""
+    if ed.get("invited"):
+        return ed["invited"]
+    if not ed.get("invited_title"):
+        return []
+    seen, rows = set(), []
+    for name, aff in ed.get("speakers", []) + (ed.get("session_speakers") or []):
+        if name not in seen:
+            seen.add(name)
+            rows.append([name, aff])
+    return sorted(rows, key=lambda r: r[0].replace("(TBC)", "").split()[-1].casefold())
+
+
 def edition_menu(ed):
     y = ed["year"]
     items = [(f"/{y}/", "Overview", "overview")]
     if has_speakers(ed):
         items.append((f"/{y}/speakers/", "Speakers &amp; sessions", "speakers"))
+    if invited_list(ed):
+        items.append((f"/{y}/invited-speakers/", "Invited speakers", "invited"))
     if ed.get("contributed"):
         items.append((f"/{y}/contributed-talks/", "Contributed talks", "contributed"))
     if ed.get("registration"):
@@ -165,7 +182,7 @@ def overview(ed):
         if ed.get("registration"):
             links.append(f'<a class="button" href="/{y}/registration/">Registration</a>')
         if ed.get("contributed"):
-            links.append(f'<a class="button" href="/{y}/contributed-talks/">Submit an abstract</a>')
+            links.append(f'<a class="button" href="/{y}/contributed-talks/">Contributed talks</a>')
         if links:
             body += f'<p class="actions">{" ".join(links)}</p>'
         body += f'<p class="small">Questions about the conference: {email("info", "tca-conference.org")}.</p>'
@@ -196,19 +213,26 @@ def speakers_page(ed):
                  f"<th scope=\"col\">Chair(s)</th></tr></thead><tbody>{rows}</tbody></table></div>")
         if ed.get("sessions_note"):
             body += f'<p class="small">{e(ed["sessions_note"])}</p>'
-    if ed.get("invited"):
-        body += (f"<h2>{e(ed['invited_title'])}</h2>"
-                 "<p>All those who gave an invited talk, in the plenary sessions or in the thematic sessions.</p>"
-                 + people_list(ed["invited"]))
     return edition_layout(ed, "speakers", "speakers", "speakers and sessions",
                           f"Speakers and sessions of TCA {y}.", body)
+
+
+def invited_page(ed):
+    verb = "give" if ed.get("upcoming") else "gave"
+    body = (f"<h2>{e(ed['invited_title'])}</h2>"
+            f"<p>All those who {verb} an invited talk, in the plenary sessions or in the thematic sessions.</p>"
+            + people_list(invited_list(ed)))
+    if ed.get("invited_note"):
+        body += f'<p class="small">{e(ed["invited_note"])}</p>'
+    return edition_layout(ed, "invited", "invited-speakers", "invited speakers",
+                          f"All invited speakers of {TT(ed)}.", body)
 
 
 def contributed_page(ed):
     y = ed["year"]
     c = ed["contributed"]
     body = "<h2>Contributed talks</h2>" + "".join(f"<p>{e(t)}</p>" for t in c["text"])
-    body += f'<p><a class="button" href="{e(c["form"])}" rel="noopener">{e(c["form_label"])}</a></p>'
+    body += f'<p><a class="button" href="/{y}/registration/">Registration</a></p>'
     body += f'<p><strong>Submission deadline: {e(c["deadline"])}.</strong></p>'
     body += f'<p>{e(c["fallback"])} {email("info", "tca-conference.org")}.</p>'
     return edition_layout(ed, "contributed", "contributed-talks", "contributed talks",
@@ -383,6 +407,8 @@ def main():
         write(f"/{ed['year']}/", overview(ed))
         if has_speakers(ed):
             write(f"/{ed['year']}/speakers/", speakers_page(ed))
+        if invited_list(ed):
+            write(f"/{ed['year']}/invited-speakers/", invited_page(ed))
         if ed.get("contributed"):
             write(f"/{ed['year']}/contributed-talks/", contributed_page(ed))
         if ed.get("registration"):

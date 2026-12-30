@@ -40,21 +40,24 @@ sessions:
   - ["Combinatorial aspects of quasigroups and loops", "To be announced"]
   - ["Computational aspects of quasigroups and loops", "To be announced"]
   - ["Quandles and algebraic structures related to the Yang–Baxter equation", "To be announced"]
+invited_title: "Invited speakers"
+invited_note: "The speakers of the thematic sessions will be added as they are announced. TBC: to be confirmed."
+session_speakers: []
 contributed:
   text:
-    - "Participants are invited to give a contributed talk. Please submit a title and abstract through the abstract submission form. Contributed talks are scheduled in parallel sessions."
-  form: "https://docs.google.com/forms/d/e/1FAIpQLSeF4g6aZ13bK6WUiXrY3AEikzgn0IMJAaNAzfbDb_FGp2q0_Q/viewform"
-  form_label: "Abstract submission form"
+    - "Participants are invited to give a contributed talk. Contributed talks are scheduled in parallel sessions."
+    - "Please register before submitting your title and abstract. The link to the abstract submission form is given at the end of the registration form."
   deadline: "31 March 2027"
-  fallback: "If you cannot access the form, please send your title and abstract to"
+  fallback: "If you have registered and cannot access the abstract submission form, please write to"
 registration:
   fee_columns: ["Category", "Early bird (until 15 April 2027)", "Standard (after 15 April 2027)"]
   fees:
-    - ["Regular", "€350", "€450"]
-    - ["Student", "€300", "€450"]
+    - ["Regular", "€400", "€500"]
+    - ["Student", "€350", "€500"]
   text:
     - "The registration fee includes lunches, the conference dinner, the welcome reception, coffee breaks, admission to all sessions and a touristic visit."
     - "Payment is by bank transfer to Associação Álvaro Gonçalves. You will receive a confirmation email after payment. Bank details are given in the registration form."
+    - "The link to submit the title and abstract of a talk is given at the end of the registration form."
     - "Students awaiting funding who cannot register before the early bird deadline should contact the organisers."
   form: "https://docs.google.com/forms/d/e/1FAIpQLSdIIAt2CBoFYMNpOWHc_Z1Zvmu7RVupo0nv2rp0z5AkxDZc6A/viewform"
   form_label: "Registration form"
@@ -84,5 +87,9 @@ venue_page:
     - "For those arriving early or staying after the conference, the city offers much to see. Praça da República has been the civic heart of Viana for five hundred years, with its sixteenth-century fountain and the Misericórdia church. Above the city, the Sanctuary of Santa Luzia, built between 1904 and 1959 to a design by Miguel Ventura Terra, is reached by Portugal's longest funicular, in service since 1923, and looks out over the Lima valley and the coast. The iron Eiffel Bridge, built in 1878 by Gustave Eiffel's company, crosses the river, and the Gil Eannes, a hospital ship built in Viana in 1955 to support the cod-fishing fleet, is now a museum in the city docks."
     - "We look forward to welcoming you to Viana do Castelo next summer."
 committees:
+  - title: "Scientific Committee"
+    people: ["André Carvalho", "Gracinda Gomes", "David Stanovský"]
   - title: "Organising Committee"
     people: ["João Araújo", "António Malheiro", "David Stanovský"]
+  - title: "Advisory Board"
+    people: ["Victoria Gould", "Stuart Margolis", "John Meakin", "Mikhail Volkov"]
