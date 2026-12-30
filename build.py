@@ -8,6 +8,7 @@ Run:  python3 -I build.py
 import datetime
 import hashlib
 import html
+import re
 import shutil
 import unicodedata
 from pathlib import Path
@@ -399,12 +400,17 @@ def contact():
 
 
 def official():
+    p = NEXT.get("payments")
+    pay = (f'<li>Messages about payments and invoices for {e(TT(NEXT))} come from {email(p["user"], p["domain"])}, '
+           f'the address of {e(p["entity"])}, which receives the registration fees.</li>\n') if p else ""
     body = f"""<h1>Official communications</h1>
 <p>{e(SERIES['scam_notice'])}</p>
 <h2>What to expect from the organisers</h2>
 <ul class="plain">
 <li>Replies to your enquiries come from {email("info", "tca-conference.org")}, an address on this site's own domain.</li>
-<li>Registration instructions, payment details and deadlines are published on the page of the edition on this site. Fees are paid by bank transfer only, and the organisers never ask for card details.</li>
+{pay}<li>When you submit a form, Google Forms sends you a copy of your answers.</li>
+<li>Registration instructions, fees and deadlines are published on the page of the edition on this site. Fees are paid by bank transfer only, and the organisers never ask for card details.</li>
+<li>Bank details are given only in the registration form linked from this site. If a message gives different bank details, or says that they have changed, do not pay.</li>
 <li>Accommodation is never booked through the organisers' emails or through an external service.</li>
 </ul>
 <h2>If you receive something suspicious</h2>
@@ -418,6 +424,33 @@ def not_found():
     html_ = layout("/404.html", "Page not found", "Page not found.", body)
     pages.remove("/404.html")
     return html_
+
+
+# ---------------------------------------------------------------- checks
+def check_output():
+    """Stops the build, and so the publication, if a page breaks the site's security rules."""
+    problems = []
+    for f in sorted(OUT.rglob("*.html")):
+        text = f.read_text(encoding="utf-8")
+        name = f.relative_to(OUT)
+        if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
+            problems.append(f"{name}: e-mail address in plain text")
+        if re.search(r"\b[A-Z]{2}\d{2}(?:[ .-]?\d{4}){4,}", text):
+            problems.append(f"{name}: looks like an IBAN; bank details stay in the registration form")
+        for url in re.findall(r'<a [^>]*?href="([^"]*)"', text):
+            if not (url.startswith(("https://", "#")) or re.match(r"/(?!/)", url)):
+                problems.append(f"{name}: link that is not https: {url}")
+        for url in re.findall(r'<(?:script|img|iframe|link rel="(?:icon|stylesheet)")[^>]*?(?:src|href)="([^"]*)"', text):
+            if not re.match(r"/(?!/)", url):
+                problems.append(f"{name}: resource from another site: {url}")
+        if re.search(r"<script(?![^>]*\ssrc=)|<[^>]+\son\w+=|<[^>]+\sstyle=", text):
+            problems.append(f"{name}: inline script or style")
+    for ed in EDITIONS:
+        form = (ed.get("registration") or {}).get("form")
+        if form and not form.startswith("https://docs.google.com/forms/d/e/"):
+            problems.append(f"{ed['year']}: the registration link is not a Google Form: {form}")
+    if problems:
+        raise SystemExit("Not published:\n" + "\n".join(problems))
 
 
 # ---------------------------------------------------------------- build
@@ -456,6 +489,7 @@ def main():
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     (OUT / "CNAME").write_text("tca-conference.org\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    check_output()
     print(f"built {len(set(pages))} pages in {OUT}")
 
 

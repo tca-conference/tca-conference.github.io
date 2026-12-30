@@ -50,6 +50,11 @@ contributed:
     - "Please register before submitting your title and abstract. The link to the abstract submission form is shown after you submit the registration form."
   deadline: "31 March 2027"
   fallback: "If you have registered and cannot access the abstract submission form, please write to"
+# Who receives the fees; shown on the Official communications page.
+payments:
+  entity: "Associação Álvaro Gonçalves"
+  user: "tca_2027"
+  domain: "alvarogoncalves.pt"
 registration:
   fee_columns: ["Category", "Early bird (until 15 April 2027)", "Standard (after 15 April 2027)"]
   fees:
@@ -57,7 +62,7 @@ registration:
     - ["Student", "€350", "€500"]
   text:
     - "The registration fee includes lunches, the conference dinner, the welcome reception, coffee breaks, admission to all sessions and a touristic visit."
-    - "Payment is by bank transfer to Associação Álvaro Gonçalves. You will receive a confirmation email after payment. Bank details are given in the registration form."
+    - "Payment is by bank transfer to Associação Álvaro Gonçalves. You will receive a confirmation email after payment. Bank details are given only in the registration form: if a message gives different ones, do not pay and write to the organisers."
     - "The link to submit the title and abstract of a talk is shown after you submit the registration form."
     - "Students awaiting funding who cannot register before the early bird deadline should contact the organisers."
   form: "https://docs.google.com/forms/d/e/1FAIpQLSdIIAt2CBoFYMNpOWHc_Z1Zvmu7RVupo0nv2rp0z5AkxDZc6A/viewform"
