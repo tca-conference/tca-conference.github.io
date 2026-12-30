@@ -72,3 +72,6 @@ thead th{background:var(--bg2)}
 @media (prefers-color-scheme: dark) { .dates b { color: var(--ink); } }
 .actions .button { margin: .2rem .4rem .2rem 0; }
 h3 { font-size: 1.1rem; margin: 1.2rem 0 .3rem; }
+.portraits { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1.4rem 1rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.portraits li { text-align: center; }
+.av { display: grid; place-items: center; width: 6rem; height: 6rem; margin: 0 auto .5rem; border-radius: 50%; border: 1px solid var(--line); background: var(--bg2); color: var(--muted); font: 700 1.5rem var(--serif); object-fit: cover; }

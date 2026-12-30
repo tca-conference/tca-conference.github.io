@@ -8,6 +8,7 @@ Run:  python3 -I build.py
 import datetime
 import html
 import shutil
+import unicodedata
 from pathlib import Path
 
 import yaml
@@ -159,6 +160,22 @@ def people_list(rows):
     return '<ul class="people">' + "".join(items) + "</ul>"
 
 
+def portrait_list(year, rows):
+    """Speakers with a round portrait: assets/speakers/YEAR/first-last.jpg if the
+    file exists (sent or approved by the speaker), otherwise the initials."""
+    items = []
+    for name, aff in rows:
+        words = name.replace("(TBC)", "").split()
+        ascii_name = unicodedata.normalize("NFKD", " ".join(words)).encode("ascii", "ignore").decode()
+        file = f"speakers/{year}/{'-'.join(ascii_name.lower().split())}.jpg"
+        if (ROOT / "assets" / file).is_file():
+            pic = f'<img class="av" src="/assets/{e(file)}" alt="" width="96" height="96" loading="lazy">'
+        else:
+            pic = f'<span class="av" aria-hidden="true">{e(words[0][0] + words[-1][0])}</span>'
+        items.append(f'<li>{pic}<span class="nm">{e(name)}</span> <span class="aff">{e(aff)}</span></li>')
+    return '<ul class="portraits">' + "".join(items) + "</ul>"
+
+
 # ---------------------------------------------------------------- edition pages
 def overview(ed):
     y = ed["year"]
@@ -204,7 +221,8 @@ def speakers_page(ed):
     y = ed["year"]
     body = ""
     if ed.get("speakers"):
-        body += f"<h2>{e(ed['speakers_title'])}</h2>" + people_list(ed["speakers"])
+        listing = portrait_list(y, ed["speakers"]) if ed.get("portraits") else people_list(ed["speakers"])
+        body += f"<h2>{e(ed['speakers_title'])}</h2>" + listing
         if ed.get("speakers_note"):
             body += f'<p class="small">{e(ed["speakers_note"])}</p>'
     if ed.get("sessions"):
