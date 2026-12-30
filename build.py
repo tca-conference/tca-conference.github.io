@@ -255,14 +255,23 @@ def registration_page(ed):
 
 def venue_page(ed):
     v = ed["venue_page"]
+    def link(pair):
+        l, u = pair
+        return f'<a href="{e(u)}" rel="noopener">{e(l)}</a>'
+
     body = f'<h2>Venue</h2><p>{e(v["place"])}<br>{e(v["address"])}</p>'
+    if v.get("map_link"):
+        body += f'<p>{link(v["map_link"])}</p>'
+    if v.get("local_bus"):
+        body += f'<p>{e(v["local_bus"]["text"])}<br>{link(v["local_bus"]["link"])}</p>'
     body += "<h2>How to reach Viana do Castelo</h2>"
     for t in v["travel"]:
         lis = "".join(f"<li>{e(i)}</li>" for i in t["items"])
         body += f'<h3>{e(t["title"])}</h3><ul class="plain">{lis}</ul>'
     if v.get("train_link"):
-        l, u = v["train_link"]
-        body += f'<p><a href="{e(u)}" rel="noopener">{e(l)}</a></p>'
+        body += f'<p>{link(v["train_link"])}</p>'
+    if v.get("bus_links"):
+        body += "<p>Bus tickets: " + ", ".join(link(b) for b in v["bus_links"]) + "</p>"
     body += f'<h2>{e(v["city_title"])}</h2>' + "".join(f"<p>{e(p)}</p>" for p in v["city"])
     return edition_layout(ed, "venue", "venue", "venue",
                           f"Venue of {TT(ed)} and how to get there.", body)

@@ -46,7 +46,7 @@ session_speakers: []
 contributed:
   text:
     - "Participants are invited to give a contributed talk. Contributed talks are scheduled in parallel sessions."
-    - "Please register before submitting your title and abstract. The link to the abstract submission form is given at the end of the registration form."
+    - "Please register before submitting your title and abstract. The link to the abstract submission form is shown after you submit the registration form."
   deadline: "31 March 2027"
   fallback: "If you have registered and cannot access the abstract submission form, please write to"
 registration:
@@ -57,7 +57,7 @@ registration:
   text:
     - "The registration fee includes lunches, the conference dinner, the welcome reception, coffee breaks, admission to all sessions and a touristic visit."
     - "Payment is by bank transfer to Associação Álvaro Gonçalves. You will receive a confirmation email after payment. Bank details are given in the registration form."
-    - "The link to submit the title and abstract of a talk is given at the end of the registration form."
+    - "The link to submit the title and abstract of a talk is shown after you submit the registration form."
     - "Students awaiting funding who cannot register before the early bird deadline should contact the organisers."
   form: "https://docs.google.com/forms/d/e/1FAIpQLSdIIAt2CBoFYMNpOWHc_Z1Zvmu7RVupo0nv2rp0z5AkxDZc6A/viewform"
   form_label: "Registration form"
@@ -65,10 +65,14 @@ registration:
 venue_page:
   place: "School of Technology and Management (ESTG), Polytechnic Institute of Viana do Castelo (IPVC)"
   address: "Avenida do Atlântico, 644, 4900-348 Viana do Castelo, Portugal"
+  map_link: ["Map: ESTG on Google Maps", "https://www.google.com/maps/search/?api=1&query=41.6942567%2C-8.8468636&query_place_id=ChIJOR0TcdLJJQ0R8F4KgEEf33o"]
+  local_bus:
+    text: "City bus (TuViana), line 2: from the Viana do Castelo bus terminal (Interface) to the stop Escola Superior de Tecnologia e Gestão, at the venue; about 12 minutes."
+    link: ["Timetables: TuViana (in Portuguese)", "https://www.cm-viana-castelo.pt/areas-de-atividade/ordenamento-do-territorio-e-mobilidade/mobilidade/transportes/tuviana"]
   travel:
     - title: "From Porto Airport (OPO), the closest airport, about 65 km away"
       items:
-        - "Bus (about 50 minutes): direct services from the airport to the Viana do Castelo bus terminal, run by FlixBus, Barquense and Rede Expressos."
+        - "Bus (about 50 minutes): direct services from the airport to the Viana do Castelo bus terminal, run by Get Bus, FlixBus, Barquense and Rede Expressos."
         - "Train: metro line E from the airport to Porto-Campanhã station, then a train to Viana do Castelo (about 1 h 15 min from Campanhã)."
         - "Car or taxi: about 45 minutes."
     - title: "From Lisbon Airport (LIS), about 411 km away"
@@ -81,6 +85,10 @@ venue_page:
         - "Car or taxi (about 1 hour): the fastest option."
         - "Bus or train: possible with changes in Vigo; allow considerably more time."
   train_link: ["Train tickets: Comboios de Portugal", "https://www.cp.pt/en"]
+  bus_links:
+    - ["Get Bus (Porto Airport – Viana do Castelo)", "https://www.getbus.eu/en/viana-do-castelo-porto-airport"]
+    - ["FlixBus", "https://www.flixbus.com/"]
+    - ["Rede Expressos", "https://rede-expressos.pt/en"]
   city_title: "Viana do Castelo"
   city:
     - "We are pleased to invite you to Viana do Castelo, a city in the north of Portugal where the Lima river meets the Atlantic Ocean."
@@ -88,8 +96,8 @@ venue_page:
     - "We look forward to welcoming you to Viana do Castelo next summer."
 committees:
   - title: "Scientific Committee"
-    people: ["André Carvalho", "Gracinda Gomes", "David Stanovský"]
+    people: ["André Carvalho", "Gracinda Gomes", "J.D. Phillips", "David Stanovský"]
   - title: "Organising Committee"
-    people: ["João Araújo", "António Malheiro", "David Stanovský"]
+    people: ["João Araújo", "André Carvalho", "António Malheiro", "J.D. Phillips", "David Stanovský"]
   - title: "Advisory Board"
     people: ["Victoria Gould", "Stuart Margolis", "John Meakin", "Mikhail Volkov"]
